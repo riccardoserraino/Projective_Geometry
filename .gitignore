@@ -1,0 +1,30 @@
+# MATLAB autosave and backup files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB generated / cache files
+*.mex*
+slprj/
+codegen/
+*.slxc
+resources/project/
+
+# MATLAB crash reports and Java logs
+matlab_crash_dump.*
+hs_error_pid*.log
+replay_pid*.log
+java.log.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/settings.local.json
+
+# Personal notes
+labs.txt
+
+
+

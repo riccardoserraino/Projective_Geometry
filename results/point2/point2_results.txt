@@ -1,0 +1,89 @@
+Point 2 - Image 1 (pixel coordinates, lines with a^2+b^2 = 1)
+
+axis 1 (painting), from the midpoints     = [-2.205689e-01  -9.753714e-01  2.436151e+03]
+   midpoint distances from it [px]: [2.5 1.3 1.1 1.3 7.8 1.8]
+axis 1 (painting), from the intersections = [2.162504e-01  9.763379e-01  -2.436173e+03]
+   29 intersections, distances from it [px]: median 2.6, max 16.2
+   angle between the two axes: 0.25 deg
+   midpoint distances from the axis of the intersections [px]: median 2.6, max 10.8
+
+axis 2 (house), from the midpoints     = [4.971354e-01  -8.676730e-01  1.375563e+02]
+   midpoint distances from it [px]: [0.11 1 0.03 1.5 0.97 1.5]
+axis 2 (house), from the intersections = [-4.968364e-01  8.678442e-01  -1.376034e+02]
+   29 intersections, distances from it [px]: median 1.2, max 11.8
+   angle between the two axes: 0.02 deg
+   midpoint distances from the axis of the intersections [px]: median 0.8, max 2.4
+
+Images of the midpoints m (x, y):
+painting 1: (  715.12,  2338.51)
+painting 2: ( 1106.35,  2248.77)
+painting 3: ( 1269.38,  2211.69)
+painting 4: ( 1515.72,  2156.20)
+painting 5: ( 1169.76,  2225.09)
+painting 6: ( 1558.97,  2146.93)
+house    1: ( 1678.63,  1120.19)
+house    2: ( 1776.31,  1177.47)
+house    3: ( 2436.27,  1554.44)
+house    4: ( 2296.59,  1476.09)
+house    5: ( 2023.22,  1316.62)
+house    6: ( 2161.27,  1395.13)
+
+Intersections of symmetric lines x (x, y):
+painting pairs 1,2 (lines 1): (   422.70,   2405.00)
+painting pairs 1,2 (lines 2): (   832.16,   2311.15)
+painting pairs 1,3 (lines 1): (   869.56,   2302.68)
+painting pairs 1,3 (lines 2): (   365.41,   2417.94)
+painting pairs 1,4 (lines 1): (    73.19,   2483.96)
+painting pairs 1,4 (lines 2): (   961.53,   2281.99)
+painting pairs 1,5 (lines 1): (   769.88,   2323.70)
+painting pairs 1,5 (lines 2): (   642.44,   2356.65)
+painting pairs 1,6 (lines 1): (   828.38,   2312.14)
+painting pairs 1,6 (lines 2): (   559.88,   2373.47)
+painting pairs 2,3 (lines 1): (  1183.71,   2230.99)
+painting pairs 2,3 (lines 2): (  -437.24,   2599.54)
+painting pairs 2,4 (lines 2): (  1315.07,   2201.52)
+painting pairs 2,5 (lines 1): (  1117.29,   2231.20)
+painting pairs 2,5 (lines 2): (  1080.23,   2270.76)
+painting pairs 2,6 (lines 1): (  1226.86,   2221.44)
+painting pairs 2,6 (lines 2): (   848.19,   2306.94)
+painting pairs 3,4 (lines 1): (  1401.18,   2182.04)
+painting pairs 3,4 (lines 2): (  3153.39,   1787.20)
+painting pairs 3,5 (lines 1): (  1319.56,   2192.67)
+painting pairs 3,5 (lines 2): (  1247.43,   2225.53)
+painting pairs 3,6 (lines 1): (  1075.05,   2255.20)
+painting pairs 3,6 (lines 2): (  1352.32,   2193.05)
+painting pairs 4,5 (lines 1): (  1435.41,   2175.86)
+painting pairs 4,5 (lines 2): (  1668.82,   2120.97)
+painting pairs 4,6 (lines 1): (  1526.34,   2152.59)
+painting pairs 4,6 (lines 2): (  1493.06,   2162.34)
+painting pairs 5,6 (lines 1): (  4585.60,   1495.00)
+painting pairs 5,6 (lines 2): (  1379.30,   2191.29)
+house    pairs 1,2 (lines 1): (  1722.24,   1144.70)
+house    pairs 1,2 (lines 2): (  1326.07,    914.26)
+house    pairs 1,3 (lines 1): (  1408.18,    965.43)
+house    pairs 1,3 (lines 2): (  1836.58,   1210.38)
+house    pairs 1,4 (lines 1): (  1787.22,   1182.39)
+house    pairs 1,4 (lines 2): (  1511.52,   1024.23)
+house    pairs 1,5 (lines 1): (  1438.86,    983.92)
+house    pairs 1,5 (lines 2): (  1779.17,   1176.99)
+house    pairs 1,6 (lines 1): (  1782.04,   1178.74)
+house    pairs 1,6 (lines 2): (  1498.19,   1017.70)
+house    pairs 2,3 (lines 1): (  1942.18,   1272.37)
+house    pairs 2,3 (lines 2): (  1442.51,    986.69)
+house    pairs 2,4 (lines 1): (  1582.51,   1065.83)
+house    pairs 2,4 (lines 2): (  1887.17,   1241.58)
+house    pairs 2,5 (lines 1): (  1861.09,   1225.42)
+house    pairs 2,5 (lines 2): (  1504.69,   1024.26)
+house    pairs 2,6 (lines 1): (  1571.66,   1061.36)
+house    pairs 2,6 (lines 2): (  1875.27,   1233.89)
+house    pairs 3,4 (lines 1): (  2375.41,   1516.99)
+house    pairs 3,4 (lines 2): (  3025.90,   1889.31)
+house    pairs 3,5 (lines 1): (  1285.03,    891.50)
+house    pairs 3,5 (lines 2): (  2184.50,   1409.67)
+house    pairs 3,6 (lines 1): (  2297.02,   1472.67)
+house    pairs 4,5 (lines 1): (  2115.85,   1371.97)
+house    pairs 4,5 (lines 2): (  1729.48,   1144.19)
+house    pairs 4,6 (lines 1): (  1675.81,   1104.39)
+house    pairs 4,6 (lines 2): (  2220.43,   1430.96)
+house    pairs 5,6 (lines 1): (  2077.24,   1349.14)
+house    pairs 5,6 (lines 2): (  1752.54,   1161.14)
