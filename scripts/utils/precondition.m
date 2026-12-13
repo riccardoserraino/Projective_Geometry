@@ -1,3 +1,10 @@
+% -------------------------------------------------------------------------
+% LAB FUNCTION - taken from the lab material of the course
+% "Image Analysis and Computer Vision" (IACV), Politecnico di Milano,
+% lab sessions by Luca Magri.
+% Copied into this homework without changes to the code.
+% -------------------------------------------------------------------------
+
 function [m_normalized,T] = precondition(m)
 % [m_normalized,T] = normalize2D(m)
 % normalize 2D points in homogenous coordinates in order to have

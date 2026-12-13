@@ -10,11 +10,12 @@
 % of symmetric lines, that does not use v.
 % Uses the results of point1.m (run it first).
 % Functions are in scripts/utils.
-% Figures and numerical results are saved in results/point2.
+% Figures and numerical results are saved in results/point2/<imgName>.
 
 clear; close all; clc;
 
 %% 0. Settings and Initialization
+imgName = 'img1';      % image to process: data/<imgName>.jpg
 colors = {'r', 'b'};    % red = painting, blue = house
 names = {'painting', 'house'};
 
@@ -23,11 +24,11 @@ scriptDir = fileparts(which('point2'));
 root = fileparts(scriptDir);
 addpath(fullfile(scriptDir, 'utils'));
 
-im = imread(fullfile(root, 'data', 'Image_1.jpg'));
+im = imread(fullfile(root, 'data', [imgName, '.jpg']));
 [h, w, ~] = size(im);
-load(fullfile(root, 'results', 'point1', 'point1_results.mat'), 'P', 'Q', 'v1', 'v2');
+load(fullfile(root, 'results', 'point1', imgName, 'point1_results.mat'), 'P', 'Q', 'v1', 'v2');
 v = [v1, v2];           % vanishing point of the segments of drawing k
-outDir = fullfile(root, 'results', 'point2');
+outDir = fullfile(root, 'results', 'point2', imgName);
 if ~exist(outDir, 'dir'), mkdir(outDir); end
 
 %% 1. Images of the midpoints
@@ -39,13 +40,17 @@ for k = 1:2
 end
 
 %% 2. Image of the symmetry axes
-% fit_line_svd (utils): line that best fits the midpoints (svd on the
-% points normalised with precondition), scaled so that a^2 + b^2 = 1.
-% dM{k} = distances of the midpoints from the axis [pixels].
+% fit_line (lab function, utils): line that best fits the midpoints (svd
+% on the points normalised with normalise2dpts), scaled so that
+% a^2 + b^2 = 1. dM{k} = distances of the midpoints from the axis [pixels],
+% computed here as |l'*m| (the midpoints have third coordinate 1).
+% NOTE: the second output of the lab fit_line is the matrix of singular
+% values of the svd, not the distances, so only the first output is used.
 axisLines = zeros(3, 2);    % column k = image of the symmetry axis of drawing k
 dM = cell(1, 2);
 for k = 1:2
-    [axisLines(:, k), dM{k}] = fit_line_svd(M{k});
+    axisLines(:, k) = fit_line(M{k});
+    dM{k} = abs(axisLines(:, k)' * M{k});
     fprintf('axis %-8s = [%.4g  %.4g  %.4g]\n', names{k}, axisLines(:, k));
 end
 
@@ -67,7 +72,7 @@ exportgraphics(gca, fullfile(outDir, '1_symmetry_axes.png'));
 %   x = (p_i x p_j) x (p'_i x p'_j),   y = (p_i x p'_j) x (p'_i x p_j)
 % are points of the axis (axis_points_from_pairs, utils; points very far
 % from the image, from almost parallel lines, are discarded).
-% These points do not use v: the line fitted through them (fit_line_svd)
+% These points do not use v: the line fitted through them (fit_line, lab)
 % is a second estimate of the axis, compared with the one of section 2.
 % idx{k}(:, c) = [i; j; t] tells which pairs (and which lines, t) give X{k}(:, c).
 X = cell(1, 2);
@@ -78,8 +83,10 @@ angDiff = zeros(1, 2);          % angle between the two estimates [deg]
 dMC = cell(1, 2);               % distances of the midpoints from axisCheck [px]
 for k = 1:2
     [X{k}, idx{k}] = axis_points_from_pairs(P{k}, Q{k}, [w/2; h/2], max(w, h));
-    [axisCheck(:, k), dX{k}] = fit_line_svd(X{k});
-    angDiff(k) = line_angle(axisLines(:, k), axisCheck(:, k));
+    axisCheck(:, k) = fit_line(X{k});
+    dX{k} = abs(axisCheck(:, k)' * X{k});    % X has third coordinate 1
+    a = real(computeEuclideanAngles(axisLines(:, k), axisCheck(:, k)));  % lab, 0..180
+    angDiff(k) = min(a, 180 - a);   % angle between two lines, 0..90
     dMC{k} = abs(axisCheck(:, k)' * M{k});
     fprintf('%-8s check: %d points, angle between the axes %.2f deg, midpoints from check axis: median %.1f px\n', ...
         names{k}, size(X{k}, 2), angDiff(k), median(dMC{k}));
@@ -124,7 +131,7 @@ axis2 = axisLines(:, 2);
 save(fullfile(outDir, 'point2_results.mat'), 'M', 'axis1', 'axis2', 'X', 'axisCheck', 'angDiff');
 
 fid = fopen(fullfile(outDir, 'point2_results.txt'), 'w');
-fprintf(fid, 'Point 2 - Image 1 (pixel coordinates, lines with a^2+b^2 = 1)\n\n');
+fprintf(fid, 'Point 2 - %s (pixel coordinates, lines with a^2+b^2 = 1)\n\n', imgName);
 for k = 1:2
     fprintf(fid, 'axis %d (%s), from the midpoints     = [%.6e  %.6e  %.6e]\n', k, names{k}, axisLines(:, k));
     fprintf(fid, '   midpoint distances from it [px]: %s\n', mat2str(dM{k}, 2));

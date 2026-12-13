@@ -6,13 +6,14 @@
 % the image they meet in a vanishing point. Each drawing gives one
 % vanishing point (v1, v2) and the vanishing line is l_inf = v1 x v2.
 % Optional (useHarris = 1): the clicks are refined with Harris corners.
-% Functions are in scripts/utils (precondition.m is the lab one).
-% Figures and numerical results are saved in results/point1.
+% Functions are in scripts/utils.
+% Figures and numerical results are saved in results/point1/<imgName>.
 
 clear; close all; clc;
 
 %% 0. Settings and Initialization
 
+imgName = 'img1';      % image to process: data/<imgName>.jpg
 useHarris = 1;          % 1 = refine the clicks with Harris corners (section 1b)
 harrisR = 6;            % half size of the Harris search window [pixels]
 nPairs = 6;             % symmetric pairs per drawing (used only when clicking)
@@ -24,15 +25,15 @@ scriptDir = fileparts(which('point1'));
 root = fileparts(scriptDir);
 addpath(fullfile(scriptDir, 'utils'));
 
-im = imread(fullfile(root, 'data', 'Image_1.jpg'));
+im = imread(fullfile(root, 'data', [imgName, '.jpg']));
 [h, w, ~] = size(im);
-outDir = fullfile(root, 'results', 'point1');
+outDir = fullfile(root, 'results', 'point1', imgName);
 if ~exist(outDir, 'dir'), mkdir(outDir); end
 
 %% 1. Click the symmetric pairs (or load the saved ones)
-% The clicks are saved in data/pairs_img1.mat: the next runs load them
+% The clicks are saved in data/pairs_<imgName>.mat: the next runs load them
 % and skip the clicking. Delete that file to click again.
-pairsFile = fullfile(root, 'data', 'pairs_img1.mat');
+pairsFile = fullfile(root, 'data', ['pairs_', imgName, '.mat']);
 if exist(pairsFile, 'file')
     load(pairsFile, 'P', 'Q');
 else
@@ -110,8 +111,7 @@ for k = 1:2
 end
 
 %% 3. Vanishing line = line through v1 and v2
-l_inf = cross(v(:, 1), v(:, 2));
-l_inf = l_inf / norm(l_inf);
+l_inf = segToLine([v(1:2, 1)'; v(1:2, 2)']);   % lab function (v(3) = 1)
 fprintf('l_inf = [%.3g  %.3g  %.3g]\n', l_inf);
 
 %% 3a. Figures 3 and 4: vanishing points and vanishing line
@@ -151,7 +151,7 @@ save(fullfile(outDir, 'point1_results.mat'), 'P', 'Q', 'P0', 'Q0', ...
     'v1', 'v2', 'l_inf', 'ang', 'useHarris');
 
 fid = fopen(fullfile(outDir, 'point1_results.txt'), 'w');
-fprintf(fid, 'Point 1 - Image 1 (pixel coordinates, homogeneous)\n');
+fprintf(fid, 'Point 1 - %s (pixel coordinates, homogeneous)\n', imgName);
 fprintf(fid, 'Harris refinement: %d (window %d px)\n\n', useHarris, harrisR);
 fprintf(fid, 'v1 (painting) = [%.4f  %.4f  %.4f]\n', v1);
 fprintf(fid, 'v2 (house)    = [%.4f  %.4f  %.4f]\n', v2);

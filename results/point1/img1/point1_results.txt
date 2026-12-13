@@ -1,4 +1,4 @@
-Point 1 - Image 1 (pixel coordinates, homogeneous)
+Point 1 - img1 (pixel coordinates, homogeneous)
 Harris refinement: 1 (window 6 px)
 
 v1 (painting) = [-692.4137  -2549.0611  1.0000]

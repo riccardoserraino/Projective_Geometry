@@ -15,14 +15,23 @@ function [v, ang] = vanishing_point(P, Q)
 
 n = size(P, 2);
 [X, T] = precondition([P, Q]);
-L = cross(X(:, 1:n), X(:, n+1:end))';   % one line per row
-L = L ./ vecnorm(L, 2, 2);              % same weight for every line
+L = zeros(n, 3);                        % one line per row
+for i = 1:n
+    % lab function: line through two points, already normalised
+    % (same weight for every line)
+    L(i, :) = segToLine([X(1:2, i)'; X(1:2, n+i)'])';
+end
 [~, ~, V] = svd(L);
 v = T \ V(:, end);
 v = v / v(3);
 
 ang = zeros(1, n);
 for i = 1:n
-    ang(i) = line_angle(cross(P(:, i), Q(:, i)), cross(P(:, i), v));
+    li = segToLine([P(1:2, i)'; Q(1:2, i)']);    % line i
+    lv = segToLine([P(1:2, i)'; v(1:2)']);       % line from P(:,i) to v
+    % lab function, 0..180 deg; real() because acosd of 1+eps is complex,
+    % min() because the angle between two lines is at most 90 deg
+    a = real(computeEuclideanAngles(li, lv));
+    ang(i) = min(a, 180 - a);
 end
 end

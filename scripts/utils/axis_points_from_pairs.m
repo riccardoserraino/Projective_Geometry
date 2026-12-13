@@ -24,8 +24,10 @@ X = zeros(3, 0);
 idx = zeros(3, 0);
 for i = 1:n-1
     for j = i+1:n
-        x = cross(cross(P(:,i), P(:,j)), cross(Q(:,i), Q(:,j)));
-        y = cross(cross(P(:,i), Q(:,j)), cross(Q(:,i), P(:,j)));
+        % lines through two points with the lab function segToLine,
+        % intersections of two lines with the cross product
+        x = cross(segToLine([P(1:2,i)'; P(1:2,j)']), segToLine([Q(1:2,i)'; Q(1:2,j)']));
+        y = cross(segToLine([P(1:2,i)'; Q(1:2,j)']), segToLine([Q(1:2,i)'; P(1:2,j)']));
         z = [x, y];
         for t = 1:2
             if abs(z(3,t)) > 1e-12 * norm(z(:,t))       % not at infinity

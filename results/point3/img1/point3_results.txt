@@ -1,0 +1,50 @@
+Point 3 - img1
+
+1. Affine rectification H_a (x_a = H_a x):
+    1.00000e+00    0.00000e+00    0.00000e+00
+    0.00000e+00    1.00000e+00    0.00000e+00
+   -1.63223e-04    4.36638e-04    1.00000e+00
+   check H_a^-T * l_inf = [0  0  1]
+
+2. Metric matrix S (C*_inf = [S 0; 0 0] in the affine image):
+    9.79293e-01    1.25124e-01
+    1.25124e-01    1.59150e-01
+   Cholesky factor Kh (S = Kh*Kh'):
+    9.89592e-01    0.00000e+00
+    1.26440e-01    3.78369e-01
+   H_m = [Kh 0; 0 1]^-1:
+    1.01052e+00    0.00000e+00    0.00000e+00
+   -3.37684e-01    2.64292e+00    0.00000e+00
+    0.00000e+00    0.00000e+00    1.00000e+00
+   H_r = H_m * H_a (drawings scaled to about 1500 px, x_r = H_r x):
+    8.30131e-01    0.00000e+00    0.00000e+00
+   -2.77405e-01    2.17114e+00    0.00000e+00
+   -1.63223e-04    4.36638e-04    1.00000e+00
+   image of C*_inf in the original image (norm 1):
+    9.81297e-01    1.25380e-01    1.05425e-04
+    1.25380e-01    1.59476e-01   -4.91685e-05
+    1.05425e-04   -4.91685e-05    3.86765e-08
+
+   What each step restores [deg] (painting / house):
+                spread of the segments    segment-axis angle
+   original        9.69 /   17.87           80.93 /   79.30
+   affine H_a      0.90 /    0.43           69.91 /   41.13
+   metric H_r      0.39 /    0.65           89.92 /   89.82
+
+3. Angle between the symmetry axes = 54.619 deg (or 125.381)
+
+4. Frame: origin O = (1835.69, 2397.39) in the rectified image,
+   x axis along the painting axis, units = rectified pixels
+   Coordinates P -> P':
+   painting 1: ( 1532.69,    54.56) -> ( 1532.96,   -56.83)
+   painting 2: ( 1333.43,   137.02) -> ( 1333.55,  -138.35)
+   painting 3: ( 1243.64,  -156.51) -> ( 1243.56,   155.36)
+   painting 4: ( 1099.18,   139.97) -> ( 1099.41,  -141.44)
+   painting 5: ( 1295.29,  -430.11) -> ( 1299.13,   434.06)
+   painting 6: ( 1073.14,  -406.50) -> ( 1072.74,   404.96)
+   house    1: (  533.01,   896.33) -> (  671.07,   799.73)
+   house    2: (  638.69,   712.51) -> (  465.01,   837.02)
+   house    3: (  -22.79,   492.67) -> (  472.09,   139.70)
+   house    4: (  601.68,   189.43) -> (  -17.24,   627.64)
+   house    5: (  261.63,   716.87) -> (  588.05,   483.62)
+   house    6: (  600.47,   331.20) -> (  111.49,   677.80)
