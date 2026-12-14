@@ -20,7 +20,7 @@
 clear; close all; clc;
 
 %% 0. Settings and Initialization
-imgName = 'img1';       % image to process: data/<imgName>.jpg
+imgName = 'img2';       % image to process: data/<imgName>.jpg
 colors = {'r', 'b'};    % red = painting, blue = house
 names = {'painting', 'house'};
 outSize = 1500;         % size of the drawings in the rectified images [pixels] (only for display)

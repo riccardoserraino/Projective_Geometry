@@ -15,7 +15,7 @@
 clear; close all; clc;
 
 %% 0. Settings and Initialization
-imgName = 'img1';      % image to process: data/<imgName>.jpg
+imgName = 'img2';      % image to process: data/<imgName>.jpg
 colors = {'r', 'b'};    % red = painting, blue = house
 names = {'painting', 'house'};
 
@@ -93,7 +93,7 @@ for k = 1:2
 end
 
 %% 4a. Figure: the check method on one example per drawing (zoom)
-figure(2); set(gcf, 'Position', [50 50 1400 650]);
+figure(2); set(gcf, 'Position', [500 300 800 500]);
 for k = 1:2
     subplot(1, 2, k);
     plot_example(im, P{k}, Q{k}, X{k}, idx{k}, colors{k}, names{k});

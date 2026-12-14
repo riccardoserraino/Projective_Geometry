@@ -17,6 +17,7 @@ imgName = 'img1';      % image to process: data/<imgName>.jpg
 useHarris = 1;          % 1 = refine the clicks with Harris corners (section 1b)
 harrisR = 6;            % half size of the Harris search window [pixels]
 nPairs = 6;             % symmetric pairs per drawing (used only when clicking)
+editPoints = 0;         % 1 = open the saved points to zoom and drag them, then overwrite the file
 colors = {'r', 'b'};    % red = painting, blue = house
 names = {'painting', 'house'};
 
@@ -33,9 +34,15 @@ if ~exist(outDir, 'dir'), mkdir(outDir); end
 %% 1. Click the symmetric pairs (or load the saved ones)
 % The clicks are saved in data/pairs_<imgName>.mat: the next runs load them
 % and skip the clicking. Delete that file to click again.
+% editPoints = 1: the saved points are shown as draggable points (zoom in,
+% drag them, press Done) and the file is overwritten with the new positions.
 pairsFile = fullfile(root, 'data', ['pairs_', imgName, '.mat']);
 if exist(pairsFile, 'file')
     load(pairsFile, 'P', 'Q');
+    if editPoints
+        [P, Q] = click_pairs(im, size(P{1}, 2), colors, names, P, Q); %#ok<UNRCH> (editPoints is a setting)
+        save(pairsFile, 'P', 'Q');
+    end
 else
     [P, Q] = click_pairs(im, nPairs, colors, names);
     save(pairsFile, 'P', 'Q');
@@ -118,9 +125,12 @@ fprintf('l_inf = [%.3g  %.3g  %.3g]\n', l_inf);
 % Both figures: segments P-P' (solid), each extended up to the vanishing
 % point of its drawing (dashed), and the vanishing points.
 % Figure 4 adds the vanishing line (draw_line, utils).
-% The vanishing points are often far away: zoom out at most 3 images.
-xl = [max(min([0, v(1,:)]), -3*w), min(max([w, v(1,:)]), 4*w)];
-yl = [max(min([0, v(2,:)]), -3*h), min(max([h, v(2,:)]), 4*h)];
+% The view contains the image and both vanishing points (+5% margin):
+% they can be far away (img2: about 9 images), the image then looks small.
+xl = [min([1, v(1,:)]), max([w, v(1,:)])];
+yl = [min([1, v(2,:)]), max([h, v(2,:)])];
+xl = xl + [-1 1] * 0.05 * diff(xl);
+yl = yl + [-1 1] * 0.05 * diff(yl);
 for f = 3:4
     figure(f); imshow(im); hold on;
     for k = 1:2
@@ -136,7 +146,7 @@ for f = 3:4
         title('Vanishing points v_1 (painting) and v_2 (house)');
         exportgraphics(gca, fullfile(outDir, '3_vanishing_points.png'));
     else
-        draw_line(l_inf, xl, 'g', 'LineWidth', 1.5);
+        draw_line(l_inf, xl, 'g', 'LineWidth', 1.5);    % across the whole view
         title('Vanishing line l''_\infty of the ground plane (green)');
         exportgraphics(gca, fullfile(outDir, '4_vanishing_line.png'));
     end

@@ -1,13 +1,16 @@
-function [P, Q] = click_pairs(im, nPairs, colors, names)
+function [P, Q] = click_pairs(im, nPairs, colors, names, P0, Q0)
 % CLICK_PAIRS  Select by hand nPairs pairs of points (P, P')
 % for each drawing, with drawpoint (same as lab session E3d).
 %
-%   [P, Q] = click_pairs(im, nPairs, colors, names)
+%   [P, Q] = click_pairs(im, nPairs, colors, names)          click new points
+%   [P, Q] = click_pairs(im, nPairs, colors, names, P0, Q0)  edit saved points
 %
 %   im      image
 %   nPairs  number of pairs for each drawing
 %   colors  cell with one colour per drawing, e.g. {'r', 'b'}
 %   names   cell with one name per drawing, e.g. {'painting', 'house'}
+%   P0, Q0  (optional) saved points, same format as P, Q: they are shown
+%           as draggable points instead of being clicked again
 %
 %   P, Q    cells (one per drawing): P{k}, Q{k} are 3 x nPairs homogeneous
 %           points, Q{k}(:,i) is paired with P{k}(:,i)
@@ -17,18 +20,25 @@ function [P, Q] = click_pairs(im, nPairs, colors, names)
 %   b) zoom in with the toolbar of the figure (magnifier icon), turn the
 %      zoom off, drag each point to the exact spot;
 %   c) press the "Done" button.
+% With P0, Q0 step a) is skipped: the saved points are already there.
 
 K = numel(colors);              % number of drawings
 fig = figure; clf;
 imshow(im); hold on;
 hp = cell(K, nPairs);           % handles of the points P
 hq = cell(K, nPairs);           % handles of the points P'
+editMode = nargin == 6;         % saved points given: edit them
 for k = 1:K
     for i = 1:nPairs
-        title(sprintf('%s, pair %d of %d: click P', names{k}, i, nPairs));
-        hp{k, i} = drawpoint('Color', colors{k}, 'Label', sprintf('%d', i));
-        title(sprintf('%s, pair %d of %d: click P''', names{k}, i, nPairs));
-        hq{k, i} = drawpoint('Color', colors{k}, 'Label', sprintf('%d''', i));
+        if editMode
+            hp{k, i} = drawpoint('Position', P0{k}(1:2, i)', 'Color', colors{k}, 'Label', sprintf('%d', i));
+            hq{k, i} = drawpoint('Position', Q0{k}(1:2, i)', 'Color', colors{k}, 'Label', sprintf('%d''', i));
+        else
+            title(sprintf('%s, pair %d of %d: click P', names{k}, i, nPairs));
+            hp{k, i} = drawpoint('Color', colors{k}, 'Label', sprintf('%d', i));
+            title(sprintf('%s, pair %d of %d: click P''', names{k}, i, nPairs));
+            hq{k, i} = drawpoint('Color', colors{k}, 'Label', sprintf('%d''', i));
+        end
     end
 end
 
