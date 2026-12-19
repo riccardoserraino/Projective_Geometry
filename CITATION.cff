@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or build on this work, please cite it as below."
+type: software
+title: "Projective Geometry - Vanishing Line and Euclidean Rectification of the Ground Plane"
+abstract: "Image Analysis and Computer Vision homework 2026/27, Politecnico di Milano: vanishing line of the ground plane from symmetric pairs, symmetry axes and stratified Euclidean rectification, in MATLAB."
+authors:
+  - family-names: "Serraino"
+    given-names: "Riccardo"
+date-released: 2026-12-14
+repository-code: "https://github.com/riccardoserraino/Projective_Geometry"
+license: MIT
