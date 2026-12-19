@@ -1,32 +1,32 @@
-Point 2 - img1 (pixel coordinates, lines with a^2+b^2 = 1)
+Point 2 - img1, clicked pairs (pixel coordinates, lines with a^2+b^2 = 1)
 
-axis 1 (painting), from the midpoints     = [2.057384e-01  9.786070e-01  -2.424379e+03]
-   midpoint distances from it [px]: [1.4 3.1 0.42 9.8 5.9 8.8]
+axis 1 (painting), from the midpoints     = [-2.173388e-01  -9.760962e-01  2.434791e+03]
+   midpoint distances from it [px]: [0.97 3.1 0.35 0.39 0.71 1.5]
 axis 1 (painting), from the intersections = [-2.136631e-01  -9.769074e-01  2.435511e+03]
    28 intersections, distances from it [px]: median 2.3, max 8.0
-   angle between the two axes: 0.46 deg
-   midpoint distances from the axis of the intersections [px]: median 3.8, max 19.5
+   angle between the two axes: 0.22 deg
+   midpoint distances from the axis of the intersections [px]: median 2.7, max 6.4
 
-axis 2 (house), from the midpoints     = [-4.933612e-01  8.698245e-01  -1.486987e+02]
-   midpoint distances from it [px]: [0.4 0.52 0.95 2 2.2 1.7]
-axis 2 (house), from the intersections = [4.959059e-01  -8.683763e-01  1.433554e+02]
-   29 intersections, distances from it [px]: median 3.0, max 20.1
-   angle between the two axes: 0.17 deg
-   midpoint distances from the axis of the intersections [px]: median 2.7, max 3.1
+axis 2 (house), from the midpoints     = [-4.930229e-01  8.700163e-01  -1.495937e+02]
+   midpoint distances from it [px]: [0.64 0.32 1.3 1.5 2 1.8]
+axis 2 (house), from the intersections = [-4.959788e-01  8.683346e-01  -1.433887e+02]
+   26 intersections, distances from it [px]: median 3.0, max 20.0
+   angle between the two axes: 0.19 deg
+   midpoint distances from the axis of the intersections [px]: median 2.8, max 3.8
 
 Images of the midpoints m (x, y):
-painting 1: ( 1559.54,  2148.12)
-painting 2: ( 1171.37,  2227.96)
-painting 3: ( 1439.09,  2174.40)
-painting 4: (  672.15,  2326.10)
-painting 5: (  960.33,  2281.46)
-painting 6: (  834.28,  2310.93)
-house    1: ( 2325.65,  1489.59)
-house    2: ( 2175.83,  1404.47)
-house    3: ( 2033.90,  1323.48)
-house    4: ( 1841.39,  1213.04)
-house    5: ( 1643.72,  1105.83)
-house    6: ( 2428.34,  1550.23)
+painting 1: ( 1559.56,  2148.15)
+painting 2: ( 1172.25,  2230.19)
+painting 3: ( 1439.07,  2174.35)
+painting 4: (  677.05,  2343.27)
+painting 5: (  960.28,  2281.33)
+painting 6: (  834.06,  2310.24)
+house    1: ( 2325.88,  1489.25)
+house    2: ( 2175.77,  1404.55)
+house    3: ( 2034.18,  1323.16)
+house    4: ( 1840.94,  1213.49)
+house    5: ( 1643.84,  1105.73)
+house    6: ( 2428.40,  1550.13)
 
 Intersections of symmetric lines x (x, y):
 painting pairs 1,2 (lines 1): (  1379.50,   2191.29)
@@ -65,9 +65,6 @@ house    pairs 1,4 (lines 1): (  2012.94,   1311.90)
 house    pairs 1,4 (lines 2): (  1247.19,    873.13)
 house    pairs 1,5 (lines 1): (  1128.81,    816.35)
 house    pairs 1,5 (lines 2): (  1849.11,   1220.96)
-house    pairs 1,6 (lines 1): (  2620.94,   1663.19)
-house    pairs 1,6 (lines 2): (  2387.49,   1526.81)
-house    pairs 2,3 (lines 2): (  2106.30,   1362.62)
 house    pairs 2,4 (lines 1): (  1315.49,    910.79)
 house    pairs 2,4 (lines 2): (  1967.27,   1286.86)
 house    pairs 2,5 (lines 1): (  1815.81,   1202.19)

@@ -9,8 +9,7 @@ function plot_pairs(P, Q, colors, marker)
 %   colors  cell with one colour per drawing
 
 if nargin < 4, marker = 'o'; end
-% label offset = 2% of the spread of the points, so the labels stay next
-% to their points at any scale (original image, rectified image, frame)
+% label offset = 2% of the spread of the points
 X = [P{:}, Q{:}];
 off = 0.02 * max(max(X(1:2, :), [], 2) - min(X(1:2, :), [], 2));
 hold on;

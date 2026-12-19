@@ -1,0 +1,18 @@
+Point 4 - calibration of the natural camera (useAuto = 1)
+
+img2 rotated clockwise           residual 4.322e-03
+img2 rotated counter-clockwise   residual 9.271e-03
+used: img2 rotated clockwise
+
+f = 3172.74 px, u0 = 1719.59 px, v0 = 1838.53 px (frame of img1)
+
+K of img1 =
+      3172.74       0.00    1719.59
+         0.00    3172.74    1838.53
+         0.00       0.00       1.00
+   check: angle(r1, r2) = 89.86 deg, |r1|/|r2| = 1.001
+K of img2 =
+      3172.74       0.00    1838.53
+         0.00    3172.74    1281.41
+         0.00       0.00       1.00
+   check: angle(r1, r2) = 90.00 deg, |r1|/|r2| = 0.997

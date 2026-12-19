@@ -1,0 +1,17 @@
+Point 5 - img1, clicked pairs, K of point 4 (ccw)
+
+K = [2880.3 0 1603.0; 0 2880.3 2041.1; 0 0 1]
+lambda = 3269 (|r1| = |r2| = 1)
+singular values of [r1 r2 r3] = 1.0006 1.0000 0.9994 (1 = exact rotation)
+
+R (world -> camera) =
+     -0.8885   -0.3910   -0.2401
+      0.1840   -0.7830    0.5942
+     -0.4203    0.4838    0.7676
+t = [1187.7  -179.0  2554.3]
+
+Camera centre in the frame of the plane c_w = [2161.8  -911.6  -1569.3]
+Plane pi in the camera frame: n'X + d = 0, unit normal n = [0.2401  -0.5942  -0.7676] (towards the camera)
+Distance camera - plane d = 1569.3 rectified px
+Angle optical axis - normal gamma = 39.86 deg (camera looks down by 50.14 deg)
+Reprojection of the 24 points: rms 1.31 px, max 2.29 px

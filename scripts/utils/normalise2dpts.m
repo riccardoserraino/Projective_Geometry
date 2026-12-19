@@ -1,12 +1,3 @@
-% -------------------------------------------------------------------------
-% LAB FUNCTION - taken from the lab material of the course
-% "Image Analysis and Computer Vision" (IACV), Politecnico di Milano,
-% lab sessions by Luca Magri.
-% Original author: Peter Kovesi (University of Western Australia),
-% see his header below; distributed with the IACV labs.
-% Copied into this homework without changes to the code.
-% -------------------------------------------------------------------------
-
 % NORMALISE2DPTS - normalises 2D homogeneous points
 %
 % Function translates and normalises a set of 2D homogeneous points 

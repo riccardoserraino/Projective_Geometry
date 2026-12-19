@@ -1,6 +1,6 @@
 function [P, Q] = click_pairs(im, nPairs, colors, names, P0, Q0)
 % CLICK_PAIRS  Select by hand nPairs pairs of points (P, P')
-% for each drawing, with drawpoint (same as lab session E3d).
+% for each drawing, with drawpoint.
 %
 %   [P, Q] = click_pairs(im, nPairs, colors, names)          click new points
 %   [P, Q] = click_pairs(im, nPairs, colors, names, P0, Q0)  edit saved points

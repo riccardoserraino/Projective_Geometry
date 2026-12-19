@@ -1,10 +1,3 @@
-% -------------------------------------------------------------------------
-% LAB FUNCTION - taken from the lab material of the course
-% "Image Analysis and Computer Vision" (IACV), Politecnico di Milano,
-% lab sessions by Luca Magri.
-% Copied into this homework without changes to the code.
-% -------------------------------------------------------------------------
-
 function [l] = segToLine(pts)
 % convert the endpoints of a line segment to a line in homogeneous
 % coordinates.
